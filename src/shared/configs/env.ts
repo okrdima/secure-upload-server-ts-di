@@ -13,6 +13,10 @@ const base = z.object({
   UPLOAD_TMP_DIR: z.string().default('/tmp/uploads'),
   ENCRYPTION_KEY: z.string().optional(),
   KEY_SERVICE_URL: z.string().url().optional(),
+  // file scanner: clamav (real AV) or noop (dev fallback)
+  SCANNER: z.enum(['clamav', 'noop']).default('noop'),
+  CLAMAV_HOST: z.string().default('localhost'),
+  CLAMAV_PORT: z.coerce.number().default(3310),
 });
 
 const s3 = base.extend({
@@ -45,6 +49,13 @@ const schema = z.discriminatedUnion('STORAGE', [s3, sftp]).superRefine((env, ctx
         code: 'custom',
         path: ['KEY_SERVICE_URL'],
         message: 'is required in production',
+      });
+    }
+    if (env.SCANNER !== 'clamav') {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['SCANNER'],
+        message: 'must be "clamav" in production (noop scanning is not allowed)',
       });
     }
   } else if (!env.ENCRYPTION_KEY || Buffer.from(env.ENCRYPTION_KEY, 'base64').length !== 32) {

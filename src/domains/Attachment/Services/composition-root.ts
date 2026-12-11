@@ -2,10 +2,9 @@ import { env } from '@/shared/configs/index.js';
 import {
   KeyStoreFactory,
   AesEncryption,
-  ThreatProtectScanner,
-  SynergySecurityScanner,
   StorageFactory,
   SharpImageScaler,
+  ScannerFactory,
 } from '@/domains/index.js';
 import {
   PreviewGeneratorFactory,
@@ -17,13 +16,14 @@ import {
 import { UploadRequest } from '../Services/upload-request.js';
 
 export function buildContainer() {
-  const isProduction = env.NODE_ENV === 'production';
-
   // --- encryption ---
   const encryption = new AesEncryption(new KeyStoreFactory().create());
 
   // --- scanning and images ---
-  const virusScanner = isProduction ? new ThreatProtectScanner() : new SynergySecurityScanner();
+  const virusScanner =
+    env.SCANNER === 'clamav'
+      ? ScannerFactory.create('clamav', { host: env.CLAMAV_HOST, port: env.CLAMAV_PORT })
+      : ScannerFactory.create('noop');
   const imageScaler = new SharpImageScaler();
 
   // --- previews ---

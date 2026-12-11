@@ -20,7 +20,7 @@
 
 - [X] T001 [P] Initialize project structure and dependencies
 
----\n
+---
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
@@ -28,17 +28,17 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T002 [P] Create `ThreatDetectedError` in `src/shared/types/index.ts`
-- [ ] T003 [P] Implement `NoopScanner` in `src/domains/Scanner/NoopScanner.ts`
-- [ ] T004 [P] Implement `ClamAvScanner` in `src/domains/Scanner/ClamAvScanner.ts`
-- [ ] T005 [P] Implement `FakeScanner` in `src/domains/Scanner/FakeScanner.ts`
-- [ ] T006 [P] Implement `ScannerFactory` in `src/domains/Scanner/ScannerFactory.ts`
-- [ ] T007 [P] Implement `CompositeScanner` in `src/domains/Scanner/CompositeScanner.ts`
-- [ ] T008 [P] Update `UploadRequest` to throw `ThreatDetectedError` in `src/domains/Attachment/Services/upload-request.ts`
+- [X] T002 [P] Create `ThreatDetectedError` in `src/shared/types/index.ts`
+- [X] T003 [P] Implement `NoopScanner` in `src/domains/Scanner/NoopScanner.ts`
+- [X] T004 [P] Implement `FakeScanner` in `src/domains/Scanner/FakeScanner.ts`
+- [X] T005 [P] Implement `ClamAvScanner` in `src/domains/Scanner/ClamAvScanner.ts`
+- [X] T006 [P] Implement `ScannerFactory` in `src/domains/Scanner/ScannerFactory.ts`
+- [X] T007 [P] Implement `CompositeScanner` in `src/domains/Scanner/CompositeScanner.ts`
+- [X] T008 [P] Update `UploadRequest` to throw `ThreatDetectedError` in `src/domains/Attachment/Services/upload-request.ts`
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
----\n
+---
 
 ## Phase 3: User Story 1 - Successful Scan (Priority: P1) 🎯 MVP
 
@@ -48,12 +48,12 @@
 
 ### Implementation for User Story 1
 
-- [ ] T008 [US1] Integrate `ScannerFactory` into `src/domains/Attachment/Services/composition-root.ts`
-- [ ] T009 [US1] Verify successful scan with `src/domains/Scanner/NoopScanner.ts`
+- [X] T008a [US1] Integrate `ScannerFactory` into `src/domains/Attachment/Services/composition-root.ts`
+- [X] T009 [US1] Verify successful scan with `src/domains/Scanner/NoopScanner.ts`
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently
 
----\n
+---
 
 ## Phase 4: User Story 2 - Detected Threat (Priority: P1)
 
@@ -63,11 +63,11 @@
 
 ### Implementation for User Story 2
 
-- [ ] T010 [US2] Verify threat detection with `src/domains/Scanner/FakeScanner.ts` using a threat flag
+- [X] T010 [US2] Verify threat detection with `src/domains/Scanner/FakeScanner.ts` using a threat flag
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently
 
----\n
+---
 
 ## Phase 5: User Story 3 - Scanner Failure (Priority: P2)
 
@@ -77,20 +77,20 @@
 
 ### Implementation for User Story 3
 
-- [ ] T011 [US3] Implement fail-closed behavior in `src/domains/Scanner/ClamAvScanner.ts` for connection errors
+- [X] T011 [US3] Implement fail-closed behavior in `src/domains/Scanner/ClamAvScanner.ts` for connection errors
 
 **Checkpoint**: All user stories should now be independently functional
 
----\n
+---
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
 **Purpose**: Improvements that affect multiple user stories
 
-- [ ] T012 [P] Documentation updates in `docs/`
-- [ ] T013 [P] Code cleanup and refactoring
+- [X] T012 [P] Documentation updates in `docs/`
+- [X] T013 [P] Code cleanup and refactoring
 
----\n
+---
 
 ## Dependencies & Execution Order
 
@@ -126,17 +126,7 @@
 - Models within a story marked [P] can run in parallel
 - Different user stories can be worked on in parallel by different team members
 
----\n
-
-## Parallel Example: User Story 1
-
-```bash
-# Launch all models for User Story 1 together:
-Task: "Integrate ScannerFactory into src/domains/Attachment/Services/composition-root.ts"
-Task: "Verify successful scan with src/domains/Scanner/NoopScanner.ts"
-```
-
----\n
+---
 
 ## Implementation Strategy
 
@@ -167,7 +157,7 @@ With multiple developers:
    - Developer C: User Story 3
 3. Stories complete and integrate independently
 
----\n
+---
 
 ## Notes
 
