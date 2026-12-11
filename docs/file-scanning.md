@@ -4,6 +4,15 @@ Every uploaded file passes through an `IScanner` before it is stored. Scanning i
 **fail closed**: if the scanner cannot decide (connection error, timeout, protocol
 error), the upload is rejected — a file is never stored unscanned.
 
+## File size limit
+
+`MAX_UPLOAD_BYTES` is enforced **once**, by the upload middleware (multer
+`limits.fileSize` in `src/shared/middleware/upload.ts`), before any file reaches a
+scanner or storage. This is a single choke point every upload passes through, so a
+new scanner implementation can never forget the check. When the limit is exceeded
+the request is aborted and the partial upload is discarded. Scanners do not
+re-check size; per-scanner limits would be redundant defense-in-depth only.
+
 ## Scanners
 
 | Scanner    | Purpose                                              |

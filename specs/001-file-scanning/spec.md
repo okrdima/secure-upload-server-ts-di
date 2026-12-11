@@ -211,3 +211,19 @@ If the scanner service is unavailable, the system fails securely.
 - Scanners are provided as implementations of the `IScanner` interface.
 - The primary production scanner will be ClamAV via a TCP protocol.
 - Security failures (like a down scanner) are treated as system errors to prevent unscanned uploads.
+
+## Confirmed Decisions (Edge Cases)
+
+The following edge cases were reviewed with the stakeholder and confirmed:
+
+1. **Scan failure / threat detected**: the partially uploaded file is deleted, nothing
+   is written to permanent storage, and the upload is rejected with a clear error.
+2. **Scanner unreachable**: the system fails closed — the upload is rejected and no
+   file is stored (per FR-003). A scanner that cannot decide never lets a file through.
+3. **Maximum file size**: enforced once at the upload boundary by the upload
+   middleware, not per-scanner. This is a single choke point every upload passes
+   through, so a new scanner implementation cannot forget the check. Per-scanner
+   size checks would be redundant defense-in-depth only.
+4. **Error contract for detected threats**: a dedicated threat error (not a generic
+   server error) maps to HTTP `422` with the response body
+   `{ data: null, error: 'ThreatDetected', message: 'The uploaded file was rejected by the virus scanner' }`.

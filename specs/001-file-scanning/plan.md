@@ -14,9 +14,15 @@
 - **Constraints**:
   - Fail-closed: Scanner errors must throw exceptions.
   - File size: Subject to `MAX_UPLOAD_BYTES`.
-- **Unknowns**:
-  - [NEEDS CLARIFICATION: Error handling strategy for detected threats (e.g., specific error class for 422 vs generic Error for 500)]
-  - [NEEDS CLARIFICATION: Composition pattern for multiple scanners (e.g., a registry or a list passed to the service)]
+- **Resolved (confirmed by stakeholder)**:
+  - Error handling: a dedicated `ThreatDetectedError` class; the upload controller maps
+    it to `422 Unprocessable Entity`. Any other scanner error (unreachable, timeout,
+    protocol error) fails closed and surfaces as a server error — never a stored file.
+  - Scanner composition: a `CompositeScanner` runs an ordered list of scanners and stops
+    at the first detection; the active set is built in the composition root from a
+    scanner-type registry (`SCANNER_CREATORS`), configurable via environment variables.
+  - File size: enforced once by the upload middleware (`MAX_UPLOAD_BYTES`), not
+    per-scanner — a single choke point every upload passes through.
 
 ## Constitution Check
 
@@ -49,10 +55,10 @@
 ## Tasks
 
 ### Phase 0: Research
-- [ ] Research/Decide on `ThreatDetectedError` and HTTP status mapping.
-- [ ] Research/Decide on scanner composition pattern.
+- [X] Research/Decide on `ThreatDetectedError` and HTTP status mapping. (→ dedicated class, 422; see spec.md "Confirmed Decisions")
+- [X] Research/Decide on scanner composition pattern. (→ `CompositeScanner` + `SCANNER_CREATORS` registry)
 
 ### Phase 1: Design
-- [ ] Create `data-model.md`.
-- [ ] Create `IScanner` interface in `contracts/`.
-- [ ] Create `quickstart.md`.
+- [X] Create `data-model.md`.
+- [X] Create `IScanner` interface in `contracts/`.
+- [X] Create `quickstart.md`.
