@@ -50,5 +50,6 @@ the `clamav-db` volume; wait for the signatures before testing uploads.
 
 Upload the EICAR test file (safe, canonical AV test string) from
 <https://www.eicar.org/download-anti-malware-testfile/> and expect a
-`ThreatDetectedError` (upload rejected). With `SCANNER=noop` the same file is
+`ThreatDetectedError` (upload rejected) — the API responds with
+`422 { "error": "ThreatDetected" }`. With `SCANNER=noop` the same file is
 accepted — that is the dev fallback, not a bug.
