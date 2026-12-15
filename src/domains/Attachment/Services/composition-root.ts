@@ -1,4 +1,6 @@
 import { env } from '@/shared/configs/index.js';
+// ScannerType comes from the side-effect-free types barrel (see ScannerFactory note).
+import { ScannerType } from '@/shared/types/index.js';
 import {
   KeyStoreFactory,
   AesEncryption,
@@ -21,9 +23,9 @@ export function buildContainer() {
 
   // --- scanning and images ---
   const virusScanner =
-    env.SCANNER === 'clamav'
-      ? ScannerFactory.create('clamav', { host: env.CLAMAV_HOST, port: env.CLAMAV_PORT })
-      : ScannerFactory.create('noop');
+    env.SCANNER === ScannerType.ClamAv
+      ? ScannerFactory.create(ScannerType.ClamAv, { host: env.CLAMAV_HOST, port: env.CLAMAV_PORT })
+      : ScannerFactory.create(ScannerType.Noop);
   const imageScaler = new SharpImageScaler();
 
   // --- previews ---
