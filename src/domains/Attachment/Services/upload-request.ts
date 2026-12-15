@@ -1,6 +1,7 @@
 import { IFileStorage, IScanner, IImageScaler, IEncryption, Attachment } from '@/shared/index.js';
 import { PreviewGeneratorFactory } from '@/domains/PreviewGenerator/index.js';
 import { TempFiles } from '@/helpers/temp-files.js';
+import { ThreatDetectedError } from '@/shared/types/error.js';
 
 export class UploadRequest {
   private readonly IMAGE_MAX_WIDTH_PX: number = 2500;
@@ -30,7 +31,7 @@ export class UploadRequest {
 
   private async assertClean(path: string): Promise<void> {
     if (await this.scanner.scan(path)) {
-      throw new Error('Virus scanner detected an issue');
+      throw new ThreatDetectedError();
     }
   }
 

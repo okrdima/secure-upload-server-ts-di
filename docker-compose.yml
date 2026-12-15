@@ -13,6 +13,9 @@ services:
       SFTP_HOST: sftp
       SFTP_PORT: '22'
       SFTP_PRIVATE_KEY_PATH: /app/keys/id_ed25519
+      SCANNER: clamav
+      CLAMAV_HOST: clamav
+      CLAMAV_PORT: '3310'
     volumes:
       - .:/app
       - /app/node_modules
@@ -20,6 +23,8 @@ services:
       createbucket:
         condition: service_completed_successfully
       sftp:
+        condition: service_started
+      clamav:
         condition: service_started
 
   s3:
@@ -65,6 +70,14 @@ services:
       - ./keys/id_ed25519.pub:/home/${SFTP_USERNAME}/.ssh/keys/id_ed25519.pub:ro
       - sftp-data:/home/${SFTP_USERNAME}/upload
 
+  clamav:
+    image: clamav/clamav:stable
+    ports:
+      - '3310:3310'
+    volumes:
+      - clamav-db:/var/lib/clamav
+
 volumes:
   s3-data:
   sftp-data:
+  clamav-db:

@@ -2,6 +2,7 @@ import type { Request, Response } from 'express';
 import type { Attachment } from '@/shared/index.js';
 import type { Container } from '../Services/composition-root.js';
 import { removeFiles } from '@/helpers/remove-files.js';
+import { ThreatDetectedError } from '@/shared/types/error.js';
 
 export function createUploadController(deps: Container) {
   const { request } = deps;
@@ -41,6 +42,13 @@ export function createUploadController(deps: Container) {
         message: 'File uploaded successfully',
       });
     } catch (error) {
+      if (error instanceof ThreatDetectedError) {
+        return res.status(422).json({
+          data: null,
+          error: 'ThreatDetected',
+          message: 'The uploaded file was rejected by the virus scanner',
+        });
+      }
       console.error('Upload failed', error); // keep the details in the log
       return res.status(500).json({
         data: null,

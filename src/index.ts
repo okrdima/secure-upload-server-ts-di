@@ -7,7 +7,6 @@ import cors from 'cors';
 
 const container = buildContainer();
 const upload = createUploadMiddleware(env);
-const port = process.env.port || 3000;
 
 const app = express();
 // Use CORS middleware to allow all origins
@@ -47,4 +46,4 @@ app.get('/health-check', (req: Request, res: Response) => {
   });
 });
 
-app.listen(env.PORT, () => console.log(`Server is running at http://localhost:${port}`));
+app.listen(env.PORT, () => console.log(`Server is running at http://localhost:${env.PORT}`));
