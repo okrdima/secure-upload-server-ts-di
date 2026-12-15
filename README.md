@@ -49,7 +49,7 @@ flowchart LR
 | `IEncryption` | `AesEncryption` |
 | `IKeyStore` | `StaticKeyStore` (development), `KeyService` (production) |
 | `IImageScaler` | `SharpImageScaler` |
-| `IScanner` | development stubs (a real adapter is on the roadmap) |
+| `IScanner` | `ClamAvScanner`, `NoopScanner` (dev default), `FakeScanner` (tests) |
 | Preview generators | image, document, video, audio |
 
 ## Tech stack
@@ -129,6 +129,9 @@ Environment variables are validated once at startup (`zod`). If anything is miss
 | `KEY_SERVICE_URL` | Key service address. Required in production |
 | `MAX_UPLOAD_BYTES` | Upload size limit (default 25 MB) |
 | `UPLOAD_TMP_DIR` | Temporary directory (default `/tmp/uploads`) |
+| `SCANNER` | `clamav` or `noop` (default `noop`). Must be `clamav` in production |
+| `CLAMAV_HOST` | ClamAV daemon host (default `localhost`) |
+| `CLAMAV_PORT` | ClamAV daemon port (default `3310`) |
 | `S3_ENDPOINT` | Omit for AWS, set for SeaweedFS or another S3-compatible server |
 | `S3_REGION`, `S3_BUCKET` | Region and bucket name |
 | `S3_ACCESS_KEY`, `S3_SECRET_KEY` | S3 credentials |
@@ -147,7 +150,7 @@ Environment files: `.env.example` is committed. `.env.development`, `.env.produc
 | `POST /attachments` | Upload a file. Multipart form with `file` (required) and `message_id`. Returns `{ data: { attachmentId }, error, message }` |
 | `GET /attachments/:id?variant=original\|preview` | Download and decrypt a stored file |
 
-Status codes: `200` success, `400` invalid request, `401` no user, `404` not found (also returned for a wrong user), `413` file too large, `500` failure.
+Status codes: `200` success, `400` invalid request, `401` no user, `404` not found (also returned for a wrong user), `413` file too large, `422` threat detected by the scanner, `500` failure. See [docs/file-scanning.md](docs/file-scanning.md).
 
 **Authentication.** JWT is planned. Until then a development-only middleware reads the user from the `x-user-id` header and is disabled when `NODE_ENV=production`.
 
@@ -188,7 +191,7 @@ Status codes: `200` success, `400` invalid request, `401` no user, `404` not fou
 - [ ] JWT authentication
 - [ ] React frontend: login and a file browser covering both storages
 - [ ] Virtual folders stored in the database
-- [ ] ClamAV scanner adapter
+- [x] ClamAV scanner adapter
 
 ## License
 

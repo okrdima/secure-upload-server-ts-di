@@ -4,6 +4,7 @@ dist
 .git
 .env
 .env.*
+!.env.example
 npm-debug.log
 .env.development
 .env.local
